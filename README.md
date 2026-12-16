@@ -8,29 +8,43 @@ bakaku 是一体化本地平板工具箱，面向 ZUI / 联想平板环境：把
 
 | 项目 | 值 |
 |---|---|
-| 最新版本 | **4.1.1 · Mochi Edition**（versionCode 17，minSdk 23，targetSdk 29） |
-| APK | [`bakaku-4.1.1.apk`](./bakaku-4.1.1.apk)（11,280,598 字节，约 10.8 MB） |
-| Release | <https://github.com/sweet328135/bakaku/releases/tag/v4.1.1> |
-| SHA-256 | `64fa2f4d7687de512907067e1ef2bc5139d770a3ca955142b97dab1515e9024b` |
+| 最新版本 | **4.2.0 · Mochi Edition**（versionCode 18，minSdk 23，targetSdk 29） |
+| APK | [`bakaku-4.2.0.apk`](./bakaku-4.2.0.apk)（11,280,595 字节，约 10.8 MB） |
+| Release | <https://github.com/sweet328135/bakaku/releases/tag/v4.2.0> |
+| SHA-256 | `fde0133ba31a733327870b84603996abb4fea8304aef994a975a10923dddd1a4` |
 | 更新清单 | <https://raw.githubusercontent.com/sweet328135/bakaku/main/latest.json> |
 | 更新说明 | [docs/更新说明.md](docs/更新说明.md) |
 
 校验下载文件（Windows PowerShell）：
 
 ```powershell
-Get-FileHash .\bakaku-4.1.1.apk -Algorithm SHA256
-# 结果应为 64FA2F4D7687DE512907067E1EF2BC5139D770A3CA955142B97DAB1515E9024B
+Get-FileHash .\bakaku-4.2.0.apk -Algorithm SHA256
+# 结果应为 FDE0133BA31A733327870B84603996ABB4FEA8304AEF994A975A10923DDDD1A4
 ```
 
 国内直连 GitHub 较慢或失败时，可尝试公共代理（第三方公益服务，随时可能限速或失联，**务必校验 SHA-256**）：
 
-- `https://gh-proxy.org/https://github.com/sweet328135/bakaku/releases/download/v4.1.1/bakaku-4.1.1.apk`
-- `https://gh-proxy.com/https://github.com/sweet328135/bakaku/releases/download/v4.1.1/bakaku-4.1.1.apk`
-- `https://ghfast.top/https://github.com/sweet328135/bakaku/releases/download/v4.1.1/bakaku-4.1.1.apk`
+- `https://gh-proxy.org/https://github.com/sweet328135/bakaku/releases/download/v4.2.0/bakaku-4.2.0.apk`
+- `https://gh-proxy.com/https://github.com/sweet328135/bakaku/releases/download/v4.2.0/bakaku-4.2.0.apk`
+- `https://ghfast.top/https://github.com/sweet328135/bakaku/releases/download/v4.2.0/bakaku-4.2.0.apk`
 
-> **升级提示**：4.1.0 在部分平板网络下仍可能无法解析更新域名。若应用内检查更新仍失败，请从本页或 Release **手动下载 4.1.1 覆盖安装**，数据与偏好设置会保留；安装 4.1.1 后再使用应用内检查更新。4.0.0 可尝试应用内检查升级，若同样解析失败则手动安装。3.x 没有内置更新中心，需先手动安装一次 4.x。所有版本使用同一签名证书，无需卸载。
+> **升级提示**：4.1.1 及更早版本在部分平板网络下仍可能解析失败。请从本页或 Release **手动下载 4.2.0 覆盖安装**，数据、偏好设置与悬浮球配置会保留；装好 4.2.0 后再使用应用内检查更新。3.x 没有内置更新中心，也需先手动安装一次 4.x。所有版本使用同一签名证书，无需卸载。
 
-## 4.1.1 更新内容
+## 4.2.0 更新内容
+
+### 检查更新：针对平板实测失败原因加固
+
+- **平板上到底卡在哪**：4.1.1 真机更新详情显示，AliDNS 两个 HTTPS 入口各等待约 1.8 秒后 TCP 连接超时，DNSPod 约 1.4 秒超时；公网 UDP 53 则被平板系统直接拒绝（`EPERM / Operation not permitted`）。同时浏览器可以打开 GitHub，应用也已授予联网权限，所以问题不是“没开网络权限”，而是旧版解析通道在这台平板上不可用。
+- **DoH 扩展到 8 个加密入口并并发查询**：AliDNS、DNSPod、Cloudflare、Google 同时开始，谁先返回可用结果就采用谁，单个入口超时不再拖住整轮；总预算约 6.5 秒。仍通过固定引导 IP 连接、携带原域名 SNI 并校验系统信任链。
+- **UDP 53 被拒后自动改走 TCP 53**：DoH 全部失败才进入公网 DNS 备用阶段；同一解析器先试 UDP 53，报错或应答截断就自动用 TCP 53 重试。依次尝试阿里 DNS `223.5.5.5` / `223.6.6.6`、DNSPod `119.29.29.29` / `119.28.28.28`，只接受公网 IPv4 A 记录。
+- **最后兜底：固定引导地址**：若系统 DNS、加密 DoH 与公网 DNS 都没结果，对内置的已知更新域名（如 `gh-proxy.org`、`gh-proxy.com`、`ghfast.top`、`github.com`、`raw.githubusercontent.com` 等）使用带日期的固定 IPv4 引导列表。动态解析结果始终优先于此列表；它不用于任意自定义域名，不跳过 TLS 证书、SNI 或主机名校验，也不会把 HTTPS 降级为 HTTP。
+- **诊断继续保留**：DoH 与备用 DNS 每次尝试仍记录入口、异常与耗时；若仍失败，详情会列出明细。成功时不再显示错误。
+
+### 悬浮球保持完整
+
+沿用 4.1.0 的悬浮球实现：设置页总开关、未授权时的悬浮窗授权引导、侧边停靠自动隐藏与滑出恢复、20%–100% 自定义透明度、三档尺寸，以及从系统选择器导入 JPG / PNG 自定义图片、圆形裁切与恢复默认图标。
+
+## 4.1.1 更新内容（历史）
 
 ### 检查更新解析失败继续修复
 
@@ -73,19 +87,19 @@ Get-FileHash .\bakaku-4.1.1.apk -Algorithm SHA256
 4. 后台定时检查更新需允许自启动并将应用移出电池优化限制；部分 ZUI 系统还需允许后台弹窗或悬浮通知。
 5. 隐藏设置目录只列出本机实际存在且可打开的页面，不同 ROM 的集合不同。
 
-## 验证记录（4.1.1）
+## 验证记录（4.2.0）
 
-- **构建**：`assembleRelease` 成功（AGP 9.0.1、Kotlin 2.3.21、Compose BOM 2026.02.00、Mochi 0.5.0、Gradle 9.3.0、JDK 21）；产物 `app-release.apk` 11,280,598 字节，SHA-256 `64fa2f4d7687de512907067e1ef2bc5139d770a3ca955142b97dab1515e9024b`。
+- **构建**：`assembleRelease` 成功（AGP 9.0.1、Kotlin 2.3.21、Compose BOM 2026.02.00、Mochi 0.5.0、Gradle 9.3.0、JDK 21）；产物 `app-release.apk` 11,280,595 字节，SHA-256 `fde0133ba31a733327870b84603996abb4fea8304aef994a975a10923dddd1a4`。
 - **签名**：`apksigner verify --verbose` 通过：v1 JAR=true、v2=true；证书 DN `CN=bakaku, OU=bakaku, O=bakaku, C=CN`，证书 SHA-256 `2323015e7998113a74fb7cee2d3577e7d19ad7962dd6d09b99800ef2dc954808`，与 4.0.0 / 3.3 一致，可覆盖升级。
-- **包信息**：`aapt2 dump badging` → 包名 `com.zui.appbox`，versionCode 17，versionName 4.1.1，targetSdk 29，应用名 `bakaku`。清单含 `SYSTEM_ALERT_WINDOW` 权限与 `com.zui.appbox.Float` 服务（`exported=false`）。
-- **更新引擎**：JVM 回归 **49 PASS / 49 FAIL 0**，保留原有清单回退、断点续传、测速选路、完整性校验等回归，并新增 DoH 失败明细、DoH 失败后公网 DNS 回退、DNS 报文编解码与公网地址过滤、本地 UDP 往返及截断后 TCP 重试测试。桌面 JVM 实跑系统 DoH 成功，也实测阿里 DNS / DNSPod 的公网 UDP 53 可返回四个更新域名的 A 记录。
-- **发行产物**：本仓库 APK 与 Release 资产字节一致；`SHA256SUMS.txt` 含 APK 与 `latest.json`。清单指向 v4.1.1 Release 资产；公共代理由客户端内置线路自动组合，不在清单里重复套代理。
-- **说明**：当前环境仍没有 adb 设备或可用模拟器，**4.1.1 的 Android 真机解析与更新流程尚未回归**。桌面 DoH 与普通 DNS 可用不等于平板的网络环境已恢复；若仍失败，请将新版更新详情里的解析器异常明细反馈。悬浮球功能沿用 4.1.0，仍需按设备实测。
+- **包信息**：`aapt2 dump badging` → 包名 `com.zui.appbox`，versionCode 18，versionName 4.2.0，targetSdk 29，应用名 `bakaku`。清单含 `INTERNET`、`SYSTEM_ALERT_WINDOW` 权限与 `com.zui.appbox.Float` 服务（`exported=false`）。
+- **更新引擎**：最终源码 JVM 回归 **53 PASS / 53 FAIL 0**，覆盖 8 入口并发与快速成功不被慢端点拖住、失败诊断保留、固定引导列表作为末级兜底、新鲜公网 DNS 结果优先于固定列表、UDP 被拒或截断后 TCP 53 重试、TCP 直连查询、地址过滤，以及原有清单回退、断点续传、测速选路和完整性校验。最终构建的桌面真实网络回归同样全部通过。
+- **发行产物**：本仓库 APK、`out/bakaku-4.2.0.apk` 与 Release 资产字节一致；`SHA256SUMS.txt` 含 APK 与 `latest.json`。清单指向 v4.2.0 Release 资产；公共代理由客户端内置线路自动组合，不在清单里重复套代理。
+- **说明**：当前环境没有 adb 设备或可用模拟器，**4.2.0 尚未在目标平板上做安装后运行时回归**。4.1.1 的真机截图提供了失败证据，4.2.0 针对这些证据增加了并发加密入口、TCP 53 备用与固定引导地址；桌面通过不等同于平板一定恢复。若仍失败，请将新版更新详情中的解析器明细反馈。
 
 ## 已知边界与安全说明
 
 - **系统依赖**：反制循环、定时放行、应用冻结/小窗/默认应用、临时放行卸载、三大金刚键、MDM 蓝牙放行及增强能力依赖 ZUI 私有 `csdk` 事务；不同 ROM 版本可能不接受或语义不同。单个开关失败会提示并回滚。
-- **更新网络**：系统 DNS → HTTPS DoH → 公网 DNS（UDP/TCP 53）回退可缓解部分解析失败，但不能保证绕过所有网络封锁或故障；若平板离线、网络需认证或这些通道与所有代理均不可达，仍需切换网络后重试或手动下载。公网明文 DNS 的应答未经加密认证，但真正访问目标仍受 HTTPS 证书校验保护。公共代理与本项目无关。清单与 APK 仍须通过大小与 SHA-256 校验，签名由系统安装器核验。
+- **更新网络**：系统 DNS → 并发的 HTTPS DoH（AliDNS / DNSPod / Cloudflare / Google）→ 公网 DNS（UDP/TCP 53）→ 内置域名固定引导地址。固定地址可能随 CDN 调整而过期，动态解析成功时不会使用它；它只为连接选路，不替代 HTTPS 证书校验。公网明文 DNS 的应答未经加密认证，但真正访问目标仍受 HTTPS 证书校验保护。若平板离线或所有更新线路均不可达，仍需切换网络或手动下载。公共代理与本项目无关。清单与 APK 仍须通过大小与 SHA-256 校验，签名由系统安装器核验。
 - **悬浮球**：需要系统悬浮窗权限与前台服务通知；部分 ROM 的后台限制可能停止服务或阻止悬浮窗显示。透明度下限为 20%，避免完全透明后无法找到悬浮球；可在设置页直接关闭。自定义图片只在本机处理与保存，不上传。
 - **蓝牙范围**：只做经典蓝牙发现与系统配对，不做 BLE、音频编码/路由、设备改名或白名单。
 - **隐藏设置**：只读取并打开本机已导出的系统设置页面，不修改系统设置、不绕过权限。
@@ -96,7 +110,7 @@ Get-FileHash .\bakaku-4.1.1.apk -Algorithm SHA256
 
 | 路径 | 说明 |
 |---|---|
-| [`bakaku-4.1.1.apk`](./bakaku-4.1.1.apk) | 最新安装包（与 Release 资产字节一致） |
+| [`bakaku-4.2.0.apk`](./bakaku-4.2.0.apk) | 最新安装包（与 Release 资产字节一致） |
 | [`latest.json`](./latest.json) | 更新清单：版本、下载地址、镜像、SHA-256、大小、更新日志 |
 | [`SHA256SUMS.txt`](./SHA256SUMS.txt) | APK 与清单校验和 |
 | [`docs/更新说明.md`](docs/更新说明.md) | 4.1 改动、4.0 能力回顾、验证与边界 |
@@ -106,13 +120,13 @@ Get-FileHash .\bakaku-4.1.1.apk -Algorithm SHA256
 
 ```json
 {
-  "versionCode": 17,
-  "versionName": "4.1.1",
-  "url": "https://github.com/sweet328135/bakaku/releases/download/v4.1.1/bakaku-4.1.1.apk",
+  "versionCode": 18,
+  "versionName": "4.2.0",
+  "url": "https://github.com/sweet328135/bakaku/releases/download/v4.2.0/bakaku-4.2.0.apk",
   "mirrors": [],
-  "sha256": "64fa2f4d7687de512907067e1ef2bc5139d770a3ca955142b97dab1515e9024b",
-  "size": 11280598,
-  "releasePage": "https://github.com/sweet328135/bakaku/releases/tag/v4.1.1",
+  "sha256": "fde0133ba31a733327870b84603996abb4fea8304aef994a975a10923dddd1a4",
+  "size": 11280595,
+  "releasePage": "https://github.com/sweet328135/bakaku/releases/tag/v4.2.0",
   "publishedAt": "…",
   "changelog": "…"
 }

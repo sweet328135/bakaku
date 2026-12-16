@@ -1,11 +1,13 @@
 {
-  "versionCode": 17,
-  "versionName": "4.1.1",
-  "url": "https://github.com/sweet328135/bakaku/releases/download/v4.1.1/bakaku-4.1.1.apk",
-  "mirrors": [],
-  "sha256": "64fa2f4d7687de512907067e1ef2bc5139d770a3ca955142b97dab1515e9024b",
-  "size": 11280598,
-  "releasePage": "https://github.com/sweet328135/bakaku/releases/tag/v4.1.1",
-  "publishedAt": "2026-12-16T06:23:07Z",
-  "changelog": "继续修复检查更新的域名解析失败：保留系统 DNS 优先与带证书校验的 DoH，新增阿里 DNS / DNSPod 公网 UDP 53 备用解析（截断改 TCP 53），只接受公网 IPv4 A 记录，目标 HTTPS 证书校验不变；不再吞掉解析异常，更新详情会列出每个 DoH / 备用 DNS 端点的失败原因与耗时，便于定位平板仍无法联网的具体环节。悬浮球功能沿用 4.1.0。"
+    "versionCode":  18,
+    "versionName":  "4.2.0",
+    "url":  "https://github.com/sweet328135/bakaku/releases/download/v4.2.0/bakaku-4.2.0.apk",
+    "mirrors":  [
+
+                ],
+    "sha256":  "fde0133ba31a733327870b84603996abb4fea8304aef994a975a10923dddd1a4",
+    "size":  11280595,
+    "releasePage":  "https://github.com/sweet328135/bakaku/releases/tag/v4.2.0",
+    "publishedAt":  "2026-12-16T06:52:10Z",
+    "changelog":  "修复 4.1.1 在平板上暴露的更新解析失败：DoH 扩展为 AliDNS、DNSPod、Cloudflare、Google 共 8 个入口并发查询（单项超时不再拖住整轮）；公网 DNS 的 UDP 53 被系统拒绝时自动改走 TCP 53；新增带日期的固定引导地址作为最后兜底，仅用于内置更新域名，仍严格校验 HTTPS 证书。更新详情继续显示逐端点诊断，悬浮球开关、侧边隐藏、透明度与自定义图片保持不变。"
 }

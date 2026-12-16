@@ -93,4 +93,6 @@ Release 资产还包含 [`latest.json`](./latest.json) 与 [`SHA256SUMS.txt`](./
 }
 ```
 
-清单主入口：`https://raw.githubusercontent.com/sweet328135/bakaku/main/latest.json`；备用：`https://cdn.jsdelivr.net/gh/sweet328135/bakaku@main/latest.json`。客户端应比较 `versionCode`、校验 `size` 与 `sha256` 后再安装；同签名才能覆盖升级。
+清单主入口：`https://raw.githubusercontent.com/sweet328135/bakaku/main/latest.json`；备用：`https://gh-proxy.com/https://raw.githubusercontent.com/sweet328135/bakaku/main/latest.json`。客户端应比较 `versionCode`、校验 `size` 与 `sha256` 后再安装；同签名才能覆盖升级。
+
+发布时匿名探测结果（2026-12-16，本机网络）：Raw 主清单、Release APK 直链、gh-proxy 清单与 APK 均正常（gh-proxy APK 返回 200、1,209,843 字节，与 SHA-256 一致）；`ghfast.top` 超时，保留为候选镜像但可能不可用；`cdn.jsdelivr.net` 连接被重置，已从推荐入口移除。公共代理可用性会变化，失败时请回退到 GitHub Raw / Release 直链。

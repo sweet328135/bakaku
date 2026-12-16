@@ -1,11 +1,11 @@
 {
-  "versionCode": 15,
-  "versionName": "4.0.0",
-  "url": "https://github.com/sweet328135/bakaku/releases/download/v4.0/bakaku-4.0.0.apk",
+  "versionCode": 16,
+  "versionName": "4.1.0",
+  "url": "https://github.com/sweet328135/bakaku/releases/download/v4.1/bakaku-4.1.0.apk",
   "mirrors": [],
-  "sha256": "6a29678a54a4056e9e0c7699d1b71d7cce1802824eabf437e8f517bd11678b24",
-  "size": 11247781,
-  "releasePage": "https://github.com/sweet328135/bakaku/releases/tag/v4.0",
-  "publishedAt": "2026-12-16T03:30:00Z",
-  "changelog": "全新 Mochi Compose 界面与深浅主题；新增应用内自动更新、更新源与下载代理测速优选、断点续传、回退和 SHA-256 校验；更新清单默认优先 GitHub Releases 与 gh-proxy，并对被代理截断的探针做重试与 best-effort 回退；功能页改为左功能右滑块的独立开关，支持反制暂停/继续与 0.5 秒到 24 小时间隔；保留三大金刚键、蓝牙控制、应用管理与增强能力，加入隐藏设置中文目录、诊断日志和更多动效；移除来源性说明。"
+  "sha256": "1bf22be5e461e0ea23c0846b481fc5fedb6c578b3911e4d13f9f621f406b50b9",
+  "size": 11280596,
+  "releasePage": "https://github.com/sweet328135/bakaku/releases/tag/v4.1",
+  "publishedAt": "2026-12-16T05:33:01Z",
+  "changelog": "修复检查更新时的域名解析失败：系统 DNS 不可用时自动改用 AliDNS / DNSPod HTTPS DoH，保留 TLS 证书校验，新增 gh-proxy.org 清单源与下载代理并汇总各来源失败原因；悬浮球回归：设置页总开关与悬浮窗授权引导，侧边停靠自动隐藏与滑出恢复，20%–100% 自定义透明度，小/标准/大三档尺寸，支持从系统选择器导入 JPG/PNG 自定义图片、圆形裁切与恢复默认图标。"
 }

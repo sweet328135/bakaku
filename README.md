@@ -8,27 +8,37 @@ bakaku 是一体化本地平板工具箱，面向 ZUI / 联想平板环境：把
 
 | 项目 | 值 |
 |---|---|
-| 最新版本 | **4.1.0 · Mochi Edition**（versionCode 16，minSdk 23，targetSdk 29） |
-| APK | [`bakaku-4.1.0.apk`](./bakaku-4.1.0.apk)（11,280,596 字节，约 10.8 MB） |
-| Release | <https://github.com/sweet328135/bakaku/releases/tag/v4.1> |
-| SHA-256 | `1bf22be5e461e0ea23c0846b481fc5fedb6c578b3911e4d13f9f621f406b50b9` |
+| 最新版本 | **4.1.1 · Mochi Edition**（versionCode 17，minSdk 23，targetSdk 29） |
+| APK | [`bakaku-4.1.1.apk`](./bakaku-4.1.1.apk)（11,280,598 字节，约 10.8 MB） |
+| Release | <https://github.com/sweet328135/bakaku/releases/tag/v4.1.1> |
+| SHA-256 | `64fa2f4d7687de512907067e1ef2bc5139d770a3ca955142b97dab1515e9024b` |
 | 更新清单 | <https://raw.githubusercontent.com/sweet328135/bakaku/main/latest.json> |
 | 更新说明 | [docs/更新说明.md](docs/更新说明.md) |
 
 校验下载文件（Windows PowerShell）：
 
 ```powershell
-Get-FileHash .\bakaku-4.1.0.apk -Algorithm SHA256
-# 结果应为 1BF22BE5E461E0EA23C0846B481FC5FEDB6C578B3911E4D13F9F621F406B50B9
+Get-FileHash .\bakaku-4.1.1.apk -Algorithm SHA256
+# 结果应为 64FA2F4D7687DE512907067E1EF2BC5139D770A3CA955142B97DAB1515E9024B
 ```
 
 国内直连 GitHub 较慢或失败时，可尝试公共代理（第三方公益服务，随时可能限速或失联，**务必校验 SHA-256**）：
 
-- `https://gh-proxy.org/https://github.com/sweet328135/bakaku/releases/download/v4.1/bakaku-4.1.0.apk`
-- `https://gh-proxy.com/https://github.com/sweet328135/bakaku/releases/download/v4.1/bakaku-4.1.0.apk`
-- `https://ghfast.top/https://github.com/sweet328135/bakaku/releases/download/v4.1/bakaku-4.1.0.apk`
+- `https://gh-proxy.org/https://github.com/sweet328135/bakaku/releases/download/v4.1.1/bakaku-4.1.1.apk`
+- `https://gh-proxy.com/https://github.com/sweet328135/bakaku/releases/download/v4.1.1/bakaku-4.1.1.apk`
+- `https://ghfast.top/https://github.com/sweet328135/bakaku/releases/download/v4.1.1/bakaku-4.1.1.apk`
 
-> **升级提示**：4.0.0 可直接在应用内检查并升级到 4.1.0。若旧版在部分网络下出现「Unable to resolve host "gh-proxy.com"」，可从本页或 Release 手动下载 4.1.0 覆盖安装，数据与偏好设置会保留。3.x 没有内置更新中心，仍需先手动安装一次 4.x。所有版本使用同一签名证书，无需卸载。
+> **升级提示**：4.1.0 在部分平板网络下仍可能无法解析更新域名。若应用内检查更新仍失败，请从本页或 Release **手动下载 4.1.1 覆盖安装**，数据与偏好设置会保留；安装 4.1.1 后再使用应用内检查更新。4.0.0 可尝试应用内检查升级，若同样解析失败则手动安装。3.x 没有内置更新中心，需先手动安装一次 4.x。所有版本使用同一签名证书，无需卸载。
+
+## 4.1.1 更新内容
+
+### 检查更新解析失败继续修复
+
+- 4.1.0 的截图显示，目标平板在系统 DNS 失败后，AliDNS / DNSPod 的 HTTPS DoH 查询也未能得到结果，而旧实现把这些失败细节吞掉了。4.1.1 保留系统 DNS 优先与带证书校验的 DoH，并新增一条**不依赖 TLS 封装的备用解析通道**。
+- 系统 DNS 与 DoH 均失败后，依次通过公网 DNS 的 UDP 53 查询 A 记录：阿里云 `223.5.5.5` / `223.6.6.6`、腾讯 DNSPod `119.29.29.29` / `119.28.28.28`。若 UDP 应答被截断（TC），自动改用同一解析器的 TCP 53 查询完整结果。
+- 备用结果只接受公网 IPv4 A 记录，过滤私有、回环、链路本地、组播与保留地址；仅用于更新清单、测速和 APK 下载。真正访问 GitHub / 代理时仍使用原域名的 HTTPS 与系统证书校验，DNS 备用通道不会关闭 HTTPS 校验，也不把 APK 下载降级为 HTTP。
+- 失败诊断不再吞异常：每条解析失败都会记录解析器与地址、异常类型与原因、耗时；全部失败时更新详情的红色提示下会列出这些明细，便于真机确定是网络不可达、TLS 握手失败、超时还是返回内容异常。
+- 说明：公网明文 DNS 只作最后备用，本身不具备 DoH 的传输加密；访问目标仍由 HTTPS 证书认证保护。若平板当前完全无法联网、Wi-Fi 需登录认证或网络阻断所有这些端口，应用内更新仍无法工作，需要恢复网络或手动安装。
 
 ## 4.1.0 更新内容
 
@@ -63,19 +73,19 @@ Get-FileHash .\bakaku-4.1.0.apk -Algorithm SHA256
 4. 后台定时检查更新需允许自启动并将应用移出电池优化限制；部分 ZUI 系统还需允许后台弹窗或悬浮通知。
 5. 隐藏设置目录只列出本机实际存在且可打开的页面，不同 ROM 的集合不同。
 
-## 验证记录（4.1.0）
+## 验证记录（4.1.1）
 
-- **构建**：`assembleRelease` 成功（AGP 9.0.1、Kotlin 2.3.21、Compose BOM 2026.02.00、Mochi 0.5.0、Gradle 9.3.0、JDK 21）；产物 `app-release.apk` 11,280,596 字节。
+- **构建**：`assembleRelease` 成功（AGP 9.0.1、Kotlin 2.3.21、Compose BOM 2026.02.00、Mochi 0.5.0、Gradle 9.3.0、JDK 21）；产物 `app-release.apk` 11,280,598 字节，SHA-256 `64fa2f4d7687de512907067e1ef2bc5139d770a3ca955142b97dab1515e9024b`。
 - **签名**：`apksigner verify --verbose` 通过：v1 JAR=true、v2=true；证书 DN `CN=bakaku, OU=bakaku, O=bakaku, C=CN`，证书 SHA-256 `2323015e7998113a74fb7cee2d3577e7d19ad7962dd6d09b99800ef2dc954808`，与 4.0.0 / 3.3 一致，可覆盖升级。
-- **包信息**：`aapt2 dump badging` → 包名 `com.zui.appbox`，versionCode 16，versionName 4.1.0，targetSdk 29，应用名 `bakaku`。清单含 `SYSTEM_ALERT_WINDOW` 权限与 `com.zui.appbox.Float` 服务（`exported=false`）。
-- **更新引擎**：JVM 回归 **43 PASS / 43 FAIL 0**，覆盖版本比较、清单回退、ETag/304、HTTPS 限制、取消与耗时、测速选路、断点续传、探针瞬时失败重试/回退、卡死/过慢、截断/超长、SHA-256 不匹配、状态机与安装确认，以及新增的 DoH 解析与多线路回归。DoH 解析器亦在 JVM 上以真实 HTTPS 服务做过实跑。
-- **发行产物**：本仓库 APK 与 Release 资产字节一致；`SHA256SUMS.txt` 含 APK 与 `latest.json`。清单指向 v4.1 Release 资产；公共代理由客户端内置线路自动组合，不在清单里重复套代理。
-- **说明**：当前环境没有 adb 设备，也没有可用的模拟器系统镜像，因此 **4.1.0 尚未在目标平板做真机运行时回归**。构建、签名、清单、纯 JVM 更新逻辑已验证；悬浮球 UI、权限请求、自定义图片选择器及不同 ROM 的 DNS/TLS 环境仍需在设备上实测。
+- **包信息**：`aapt2 dump badging` → 包名 `com.zui.appbox`，versionCode 17，versionName 4.1.1，targetSdk 29，应用名 `bakaku`。清单含 `SYSTEM_ALERT_WINDOW` 权限与 `com.zui.appbox.Float` 服务（`exported=false`）。
+- **更新引擎**：JVM 回归 **49 PASS / 49 FAIL 0**，保留原有清单回退、断点续传、测速选路、完整性校验等回归，并新增 DoH 失败明细、DoH 失败后公网 DNS 回退、DNS 报文编解码与公网地址过滤、本地 UDP 往返及截断后 TCP 重试测试。桌面 JVM 实跑系统 DoH 成功，也实测阿里 DNS / DNSPod 的公网 UDP 53 可返回四个更新域名的 A 记录。
+- **发行产物**：本仓库 APK 与 Release 资产字节一致；`SHA256SUMS.txt` 含 APK 与 `latest.json`。清单指向 v4.1.1 Release 资产；公共代理由客户端内置线路自动组合，不在清单里重复套代理。
+- **说明**：当前环境仍没有 adb 设备或可用模拟器，**4.1.1 的 Android 真机解析与更新流程尚未回归**。桌面 DoH 与普通 DNS 可用不等于平板的网络环境已恢复；若仍失败，请将新版更新详情里的解析器异常明细反馈。悬浮球功能沿用 4.1.0，仍需按设备实测。
 
 ## 已知边界与安全说明
 
 - **系统依赖**：反制循环、定时放行、应用冻结/小窗/默认应用、临时放行卸载、三大金刚键、MDM 蓝牙放行及增强能力依赖 ZUI 私有 `csdk` 事务；不同 ROM 版本可能不接受或语义不同。单个开关失败会提示并回滚。
-- **更新网络**：DoH 回退可缓解系统 DNS 解析失败，但不能保证绕过所有网络封锁或故障；若 DoH、GitHub 与所有代理线路都不可达，仍需切换网络后重试或手动下载。公共代理与本项目无关。清单与 APK 仍须通过大小与 SHA-256 校验，签名由系统安装器核验。
+- **更新网络**：系统 DNS → HTTPS DoH → 公网 DNS（UDP/TCP 53）回退可缓解部分解析失败，但不能保证绕过所有网络封锁或故障；若平板离线、网络需认证或这些通道与所有代理均不可达，仍需切换网络后重试或手动下载。公网明文 DNS 的应答未经加密认证，但真正访问目标仍受 HTTPS 证书校验保护。公共代理与本项目无关。清单与 APK 仍须通过大小与 SHA-256 校验，签名由系统安装器核验。
 - **悬浮球**：需要系统悬浮窗权限与前台服务通知；部分 ROM 的后台限制可能停止服务或阻止悬浮窗显示。透明度下限为 20%，避免完全透明后无法找到悬浮球；可在设置页直接关闭。自定义图片只在本机处理与保存，不上传。
 - **蓝牙范围**：只做经典蓝牙发现与系统配对，不做 BLE、音频编码/路由、设备改名或白名单。
 - **隐藏设置**：只读取并打开本机已导出的系统设置页面，不修改系统设置、不绕过权限。
@@ -86,7 +96,7 @@ Get-FileHash .\bakaku-4.1.0.apk -Algorithm SHA256
 
 | 路径 | 说明 |
 |---|---|
-| [`bakaku-4.1.0.apk`](./bakaku-4.1.0.apk) | 最新安装包（与 Release 资产字节一致） |
+| [`bakaku-4.1.1.apk`](./bakaku-4.1.1.apk) | 最新安装包（与 Release 资产字节一致） |
 | [`latest.json`](./latest.json) | 更新清单：版本、下载地址、镜像、SHA-256、大小、更新日志 |
 | [`SHA256SUMS.txt`](./SHA256SUMS.txt) | APK 与清单校验和 |
 | [`docs/更新说明.md`](docs/更新说明.md) | 4.1 改动、4.0 能力回顾、验证与边界 |
@@ -96,13 +106,13 @@ Get-FileHash .\bakaku-4.1.0.apk -Algorithm SHA256
 
 ```json
 {
-  "versionCode": 16,
-  "versionName": "4.1.0",
-  "url": "https://github.com/sweet328135/bakaku/releases/download/v4.1/bakaku-4.1.0.apk",
+  "versionCode": 17,
+  "versionName": "4.1.1",
+  "url": "https://github.com/sweet328135/bakaku/releases/download/v4.1.1/bakaku-4.1.1.apk",
   "mirrors": [],
-  "sha256": "1bf22be5e461e0ea23c0846b481fc5fedb6c578b3911e4d13f9f621f406b50b9",
-  "size": 11280596,
-  "releasePage": "https://github.com/sweet328135/bakaku/releases/tag/v4.1",
+  "sha256": "64fa2f4d7687de512907067e1ef2bc5139d770a3ca955142b97dab1515e9024b",
+  "size": 11280598,
+  "releasePage": "https://github.com/sweet328135/bakaku/releases/tag/v4.1.1",
   "publishedAt": "…",
   "changelog": "…"
 }

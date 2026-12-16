@@ -1,11 +1,11 @@
 {
-  "versionCode": 16,
-  "versionName": "4.1.0",
-  "url": "https://github.com/sweet328135/bakaku/releases/download/v4.1/bakaku-4.1.0.apk",
+  "versionCode": 17,
+  "versionName": "4.1.1",
+  "url": "https://github.com/sweet328135/bakaku/releases/download/v4.1.1/bakaku-4.1.1.apk",
   "mirrors": [],
-  "sha256": "1bf22be5e461e0ea23c0846b481fc5fedb6c578b3911e4d13f9f621f406b50b9",
-  "size": 11280596,
-  "releasePage": "https://github.com/sweet328135/bakaku/releases/tag/v4.1",
-  "publishedAt": "2026-12-16T05:33:01Z",
-  "changelog": "修复检查更新时的域名解析失败：系统 DNS 不可用时自动改用 AliDNS / DNSPod HTTPS DoH，保留 TLS 证书校验，新增 gh-proxy.org 清单源与下载代理并汇总各来源失败原因；悬浮球回归：设置页总开关与悬浮窗授权引导，侧边停靠自动隐藏与滑出恢复，20%–100% 自定义透明度，小/标准/大三档尺寸，支持从系统选择器导入 JPG/PNG 自定义图片、圆形裁切与恢复默认图标。"
+  "sha256": "64fa2f4d7687de512907067e1ef2bc5139d770a3ca955142b97dab1515e9024b",
+  "size": 11280598,
+  "releasePage": "https://github.com/sweet328135/bakaku/releases/tag/v4.1.1",
+  "publishedAt": "2026-12-16T06:23:07Z",
+  "changelog": "继续修复检查更新的域名解析失败：保留系统 DNS 优先与带证书校验的 DoH，新增阿里 DNS / DNSPod 公网 UDP 53 备用解析（截断改 TCP 53），只接受公网 IPv4 A 记录，目标 HTTPS 证书校验不变；不再吞掉解析异常，更新详情会列出每个 DoH / 备用 DNS 端点的失败原因与耗时，便于定位平板仍无法联网的具体环节。悬浮球功能沿用 4.1.0。"
 }

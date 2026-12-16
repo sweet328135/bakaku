@@ -60,7 +60,7 @@ Get-FileHash .\bakaku-4.0.0.apk -Algorithm SHA256
 - **签名**：`apksigner verify --verbose` 通过：v1 JAR=true、v2=true；证书 DN `CN=bakaku, OU=bakaku, O=bakaku, C=CN`，证书 SHA-256 `2323015e7998113a74fb7cee2d3577e7d19ad7962dd6d09b99800ef2dc954808`，与 3.3 一致，可覆盖升级。
 - **包信息**：`aapt2 dump badging` → 包名 `com.zui.appbox`，versionCode 15，versionName 4.0.0，targetSdk 29，应用名 `bakaku`，入口 `com.zui.appbox.Main`。
 - **更新引擎**：与独立测试的 `UpdateEngine.kt` 字节一致；JVM 回归 **42 PASS / 42 FAIL 0**，覆盖版本比较、评分、清单回退、ETag/304、HTTPS 限制、取消与耗时、测速选路、断点续传、回退、卡死/过慢、截断/超长、SHA-256 不匹配、状态机与安装确认。
-- **发布产物**：`SHA256SUMS.txt` 含 APK 与 `latest.json`；`latest.json` 指向 v4.0 Release 资产并带两个代理镜像。
+- **发布产物**：`SHA256SUMS.txt` 含 APK 与 `latest.json`；`latest.json` 指向 v4.0 Release 资产；直连与 gh-proxy / ghfast 两个公共代理由客户端内置线路自动组合，不在清单里重复套代理。
 - **说明**：当前环境无 adb 设备，也未安装模拟器系统镜像，因此 **4.0 尚未做真机运行时回归**；Compose 页面编译、打包、签名与清单合入均已验证，但悬浮窗、系统安装器、蓝牙配对、通知与 ZUI 管控接口仍需在目标平板上实测。
 
 ## 已知边界与安全说明
@@ -90,10 +90,7 @@ Get-FileHash .\bakaku-4.0.0.apk -Algorithm SHA256
   "versionCode": 15,
   "versionName": "4.0.0",
   "url": "https://github.com/sweet328135/bakaku/releases/download/v4.0/bakaku-4.0.0.apk",
-  "mirrors": [
-    "https://gh-proxy.com/https://github.com/sweet328135/bakaku/releases/download/v4.0/bakaku-4.0.0.apk",
-    "https://ghfast.top/https://github.com/sweet328135/bakaku/releases/download/v4.0/bakaku-4.0.0.apk"
-  ],
+  "mirrors": [],
   "sha256": "222b1fc6a1dca668c318547ea3817074124fd36506331c55f198a2e4f4116a0b",
   "size": 11247781,
   "releasePage": "https://github.com/sweet328135/bakaku/releases/tag/v4.0",

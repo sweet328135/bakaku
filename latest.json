@@ -2,10 +2,7 @@
   "versionCode": 15,
   "versionName": "4.0.0",
   "url": "https://github.com/sweet328135/bakaku/releases/download/v4.0/bakaku-4.0.0.apk",
-  "mirrors": [
-    "https://gh-proxy.com/https://github.com/sweet328135/bakaku/releases/download/v4.0/bakaku-4.0.0.apk",
-    "https://ghfast.top/https://github.com/sweet328135/bakaku/releases/download/v4.0/bakaku-4.0.0.apk"
-  ],
+  "mirrors": [],
   "sha256": "222b1fc6a1dca668c318547ea3817074124fd36506331c55f198a2e4f4116a0b",
   "size": 11247781,
   "releasePage": "https://github.com/sweet328135/bakaku/releases/tag/v4.0",

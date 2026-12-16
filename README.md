@@ -1,98 +1,105 @@
 # bakaku
 
-bakaku（合并增强版）是一款面向 ZUI / 联想平板 MDM 环境的安卓工具：把「应用盒子 2.0」的**应用列表 / 打开 / 冻结 / 小窗 / 默认应用 / 卸载放行**，和「MDM Keep 4.0」的**后台定时反制**合并成一个 App。3.1 起加入三大金刚键独立开关、暂停反制、蓝牙控制台与界面动效；3.2 把「功能」页做成**左功能、右滑块**的一列独立开关并支持反制间隔；3.3 加入**隐藏设置页入口开关**和**内置中文目录**。
+bakaku 是一体化本地平板工具箱，面向 ZUI / 联想平板环境：把反制与系统增强、三大金刚键、蓝牙控制、应用管理、隐藏设置页和诊断日志放进一个 App，并在 4.0 加入**应用内自动更新**。
 
-> 这是个人自用项目，不是 ZUI 官方应用。APK 使用自签证书签名，安装前请核对下方 SHA-256。
+> 个人自用项目，非官方应用。APK 使用自签证书签名，安装或升级前请核对下方 SHA-256。
 
 ## 下载
 
 | 项目 | 值 |
 |---|---|
-| 最新版本 | **3.3-bakaku**（versionCode 14，minSdk 23，targetSdk 29） |
-| APK | [`bakaku-3.3.apk`](./bakaku-3.3.apk)（1,209,843 字节，约 1.15 MB） |
-| Release | <https://github.com/sweet328135/bakaku/releases/tag/v3.3> |
-| SHA-256 | `ac7eea9dd3ae199f67a4f1720e23cf30bbc5317e5e878e58a0c0b312449b121d` |
+| 最新版本 | **4.0.0 · Mochi Edition**（versionCode 15，minSdk 23，targetSdk 29） |
+| APK | [`bakaku-4.0.0.apk`](./bakaku-4.0.0.apk)（11,247,781 字节，约 10.7 MB） |
+| Release | <https://github.com/sweet328135/bakaku/releases/tag/v4.0> |
+| SHA-256 | `222b1fc6a1dca668c318547ea3817074124fd36506331c55f198a2e4f4116a0b` |
 | 更新清单 | <https://raw.githubusercontent.com/sweet328135/bakaku/main/latest.json> |
+| 更新说明 | [docs/更新说明.md](docs/更新说明.md) |
 
 校验下载文件（Windows PowerShell）：
 
 ```powershell
-Get-FileHash .\bakaku-3.3.apk -Algorithm SHA256
-# 结果应为 AC7EEA9DD3AE199F67A4F1720E23CF30BBC5317E5E878E58A0C0B312449B121D
+Get-FileHash .\bakaku-4.0.0.apk -Algorithm SHA256
+# 结果应为 222B1FC6A1DCA668C318547EA3817074124FD36506331C55F198A2E4F4116A0B
 ```
 
-Release 资产还包含 [`latest.json`](./latest.json) 与 [`SHA256SUMS.txt`](./SHA256SUMS.txt)。国内直连 GitHub 较慢或失败时，可尝试公共代理（第三方公益服务，随时可能限速或失联，**务必校验 SHA-256**）：
+国内直连 GitHub 较慢或失败时，可尝试公共代理（第三方公益服务，随时可能限速或失联，**务必校验 SHA-256**）：
 
-- `https://gh-proxy.com/https://github.com/sweet328135/bakaku/releases/download/v3.3/bakaku-3.3.apk`
-- `https://ghfast.top/https://github.com/sweet328135/bakaku/releases/download/v3.3/bakaku-3.3.apk`
+- `https://gh-proxy.com/https://github.com/sweet328135/bakaku/releases/download/v4.0/bakaku-4.0.0.apk`
+- `https://ghfast.top/https://github.com/sweet328135/bakaku/releases/download/v4.0/bakaku-4.0.0.apk`
 
-当前 bakaku App 内**尚未内置“检查更新”**；本仓库提供的是更新清单、下载分发与校验信息，客户端更新检查留待后续版本。
+> **升级提示**：3.x 没有内置更新中心，需要先手动安装一次 4.0.0；此后检查更新、下载、校验、安装都可在「更新中心」完成。4.0 与 3.x 签名相同，可直接覆盖安装并保留原偏好设置。
 
-## 3.3 更新内容
+## 4.0 更新内容
 
-- **隐藏设置页入口开关**：「功能」页新增「隐藏设置」分区，一列左功能、右滑块；向右滑开约 140ms 后进入隐藏设置页，返回后自动复位。它是瞬时入口，不写偏好设置，不参与反制重放，暂停反制时也能用；切走标签或快速滑回可取消进入。
-- **内置汉化**：APK 内置 116 个可从系统设置直接打开的隐藏页面中文目录（中文标题、一句用途说明、分类、图标），覆盖网络与连接、显示与声音、应用与通知、安全与隐私、电池与存储、系统与设备、语言与无障碍、其他系统页面。完全离线，不请求网络。
-- **隐藏设置页**：独立 Activity（`exported=false`，不暴露给外部应用）；支持按中文标题、说明、关键词或原始类名搜索（空格分隔多关键词 AND），空态与清空搜索、旋转保留搜索词；只展示本机 `com.android.settings` 中已导出且启用的页面；未收录但有中文系统标题的厂商页面归入「其他系统页面」，没有可用中文标题的不显示英文类名；打不开的页面给出中文原因，不闪退。
-- 版本号更新为 `versionCode 14` / `versionName 3.3-bakaku`，未新增权限。
-- 3.2 的 15 个独立开关（自动修复网络、分享链接自动打开、分屏小窗、12 项增强）和反制间隔（1/3/5/10/30 秒、1/5 分钟、自定义 0.5 秒–24 小时）全部保留。
-
-> 说明：内置汉化的是隐藏设置**目录页面的名称、分类与说明**；点进去后的系统 Settings 界面由系统自身绘制，本应用不替换或注入系统界面。
-
-## 已包含的主要能力
-
-- **应用管理**：列表、搜索、打开、冻结/解冻、小窗、默认应用、分享链接自动打开（独立开关）、单独放行卸载（按原版 appbox 的 90/91/89 事务流程，约 180 秒后自动收回）。
-- **反制与增强**：暂停/恢复反制、定时重放卸载/安装/ADB/网络策略、网络白名单；3.2 起拆成 15 个独立滑块，失败会提示并回滚，不假装成功。
-- **三大金刚键**：返回 / 主页 / 多任务各自独立开关（csdk 171 / 172 / 176）。
-- **蓝牙控制台**：开关、扫描、配对（csdk 121/122 + 原生降级），管理 MDM 蓝牙放行与蓝牙网络共享（具体能力以设备 ROM 的 csdk 为准）。
-- **界面**：3.1 的重力点阵、极光、雷达扫光等动效与主题切换；3.2 的「功能」页独立滑块列表。
+- **全新 Mochi Compose 前端**：五个底部标签——控制台、功能开关、更新中心、蓝牙控制、设置；应用管理、隐藏设置页和诊断日志通过独立子页进入。支持跟随系统 / 浅色 / 深色与极光、星蓝、暮紫、熔岩、绯红五种强调色。
+- **应用内自动更新**：
+  - 默认每 6 小时自动检查（可选 1 / 6 / 12 / 24 小时），首启与重启后自动恢复计划；默认仅 Wi-Fi 下自动检查，不消耗蜂窝流量。
+  - 默认从 GitHub Raw、gh-proxy、jsDelivr、GitHub Releases 四个清单源读取 `latest.json`，支持 ETag / 304 复用；单个来源失败会依次回退。
+  - 发现新版本后可一键测速：对已启用的直连与代理线路分别读取 APK 前 256 KiB，依据吞吐、延迟与稳定性综合评分；下载时自动按得分尝试，失败线路自动回退，支持 `.part` 断点续传、卡死/过慢线路中止与服务端忽略 Range 时安全重下。
+  - 安装包必须同时通过文件大小与 SHA-256 校验；下载完成后由系统安装器弹出确认，不静默覆盖。默认全程 HTTPS，HTTP 线路必须由用户显式开启。
+  - 更新页可独立开关内置更新源与下载代理、增删自定义 HTTPS 清单与代理模板，自定义清单优先尝试；可开启「自动下载」，下载完成后发通知，点按通知直接进入系统安装确认。
+  - 需要 Android 13+ 的通知权限用于更新通知（不授予也能手动检查和安装）；首次安装更新需允许「安装未知应用」。
+- **功能页重做**：左侧功能名、右侧滑块，逐项独立调节并即时下发。支持反制暂停 / 继续、0.5 秒到 24 小时执行间隔；返回键 / 主页键 / 多任务键三个独立开关；12 项增强能力、自动修复网络、允许分屏与小窗、自动接管分享链接。
+- **蓝牙控制台**：MDM 蓝牙放行、原生蓝牙开关、附近设备扫描、本机可发现、经典蓝牙配对、已配对/附近设备列表与系统蓝牙管理入口。
+- **应用管理**：按用户/系统/已冻结筛选与搜索，打开、冻结/解冻、小窗、应用信息、复制信息，以及临时放行后卸载。
+- **隐藏设置页**：内置 136 条中文目录（标题、说明、分类），离线搜索、分类筛选并直接打开；只列出本机实际存在且可导出的设置页面。
+- **诊断、主题与动效**：可选记录运行日志和崩溃记录，仅保存在本机；支持清空日志、恢复默认外观。极光背景、能量球、分段进度、扫光与错峰入场等动效贯穿界面。
+- **更干净的内容**：界面与发布文档移除来源性说明和旧版页面，统一为 bakaku 4.0 文案。
 
 ## 安装与升级
 
-1. 要求 Android 6.0+（API 23）。目标环境为带 ZUI MDM（`com.zui.mia` / `csdk`）的联想平板；普通 Android 上仅部分功能可用，详见[更新说明](docs/更新说明.md)。
-2. 3.0 / 3.1 / 3.2 与本版使用同一自签证书，可直接覆盖安装并保留设置；若装的是最初的原版 appbox（签名不同），需先卸载旧版。
-3. 首次使用按提示授予「悬浮窗」；扫描附近蓝牙设备时按提示授予「精确位置」。后台保活请在系统设置中允许自启动、关闭电池优化；MDM 能力依赖设备的 ZUI 服务。
-4. 3.3 的隐藏设置目录只列出本机实际存在且可独立打开的页面；不同 ROM 的页面集合不同，部分页面可能需要额外参数或权限，点开会提示原因。本机没有连接真机，3.3 尚未做真机运行时回归。
+1. 要求 Android 6.0+（minSdk 23）。主要能力依赖 ZUI 私有管控服务（`csdk`），在普通 Android 上仅部分功能可用，详见[更新说明](docs/更新说明.md)。
+2. 与 3.x 使用同一证书（证书 SHA-256 `2323015e7998113a74fb7cee2d3577e7d19ad7962dd6d09b99800ef2dc954808`），可覆盖安装并保留偏好设置。若设备上存在同包名但签名不同的旧版本，需要先卸载它。
+3. 首次使用按界面提示授予悬浮窗、通知（Android 13+）；扫描附近蓝牙设备时授予精确位置；在「应用管理」里对目标应用执行「放行并卸载」。
+4. 想要后台定时检查更新，请在系统设置中允许自启动，并将本应用移出电池优化限制。部分 ZUI 系统还需允许后台弹窗 / 悬浮通知，才能可靠显示更新通知。
+5. 隐藏设置目录只列出本机实际存在且可独立打开的页面；不同 ROM 的页面集合不同，打不开时会给出原因。
 
-## 验证记录（3.3）
+## 验证记录（4.0.0）
 
-- 构建成功：28 个 Java 源文件，`aapt2` → `javac`（Java 8 目标）→ `d8` → `apksigner` v1/v2/v3；`verified=true v1=true v2=true v3=true`。
-- `aapt2 dump badging`：包名 `com.zui.appbox`，versionCode 14，versionName `3.3-bakaku`，minSdk 23，targetSdk 29，权限清单与 3.2 一致（未新增）。
-- `aapt2 dump xmltree`：`queries` 已声明 `com.android.settings`；`HiddenSettingsActivity` 的 `exported=false`。
-- 目录离线校验：对 227 个可解析的系统设置 Activity 应用过滤与映射，展示 116 个，116 个均有中文标题/说明/分类，未映射且无中文标题的页面为 0。
-- 发布 APK 与本仓库 `bakaku-3.3.apk`、构建输出字节一致，SHA-256 如上。
+- **构建**：`assembleRelease` 成功（AGP 9.0.1、Kotlin 2.3.21、Compose BOM 2026.02.00、Mochi 0.5.0、Gradle 9.3.0、JDK 21）；产物 `app-release.apk` 11,247,781 字节，与仓库 APK 字节一致。
+- **签名**：`apksigner verify --verbose` 通过：v1 JAR=true、v2=true；证书 DN `CN=bakaku, OU=bakaku, O=bakaku, C=CN`，证书 SHA-256 `2323015e7998113a74fb7cee2d3577e7d19ad7962dd6d09b99800ef2dc954808`，与 3.3 一致，可覆盖升级。
+- **包信息**：`aapt2 dump badging` → 包名 `com.zui.appbox`，versionCode 15，versionName 4.0.0，targetSdk 29，应用名 `bakaku`，入口 `com.zui.appbox.Main`。
+- **更新引擎**：与独立测试的 `UpdateEngine.kt` 字节一致；JVM 回归 **42 PASS / 42 FAIL 0**，覆盖版本比较、评分、清单回退、ETag/304、HTTPS 限制、取消与耗时、测速选路、断点续传、回退、卡死/过慢、截断/超长、SHA-256 不匹配、状态机与安装确认。
+- **发布产物**：`SHA256SUMS.txt` 含 APK 与 `latest.json`；`latest.json` 指向 v4.0 Release 资产并带两个代理镜像。
+- **说明**：当前环境无 adb 设备，也未安装模拟器系统镜像，因此 **4.0 尚未做真机运行时回归**；Compose 页面编译、打包、签名与清单合入均已验证，但悬浮窗、系统安装器、蓝牙配对、通知与 ZUI 管控接口仍需在目标平板上实测。
 
 ## 已知边界与安全说明
 
-- **系统依赖**：反制、冻结、小窗、默认应用、卸载白名单、金刚键、MDM 蓝牙放行及 12 项增强依赖 ZUI 私有 csdk 事务；不同 ROM 上可能不接受或语义不同。单个开关失败会明确提示并回滚，不影响其它功能。普通 Android 上至少可用应用列表、蓝牙基础开关/扫描/配对、主题、动效与隐藏设置目录。
-- **蓝牙范围**：只做经典蓝牙发现与系统配对；不做 BLE、音频编码/路由、蓝牙白名单或改设备名。
-- **隐藏设置**：不修改系统设置、不绕过系统权限；只读取系统设置导出的 Activity 并尝试 `startActivity`。不同厂商 ROM 的隐藏条目、标签与可用性不同；打不开时如实提示。
-- **更新分发**：`latest.json` 的 `url` 指向 GitHub Release 直链，`mirrors` 指向公共代理；`gh-proxy.com`、`ghfast.top` 与本项目无关，可能随时不可用或被滥用，**任何下载都必须先校验 SHA-256**。下载后请只在本仓库或 Release 核对哈希，不要信任未知镜像的 `latest.json`。
-- **源码说明**：本仓库仅用于发布成品与更新分发，**不包含源码、签名私钥或本地研究资料**。APK 内含对 ZUI 私有服务事务号、csdk 接口与部分原版 appbox 行为的兼容实现，仅供个人学习与自用；请在符合当地法律及设备管理政策的前提下使用，不提供任何明示或默示担保。
-- **真机验证**：3.0 曾在 Android 15 模拟器验证安装启动；3.1 / 3.2 / 3.3 当前环境无 adb 设备，未做真机回归，尤其卸载放行、csdk 事务号、MDM 蓝牙与 3.3 隐藏设置入口需在目标平板上实测。
+- **系统依赖**：反制循环、定时放行、应用冻结/小窗/默认应用、临时放行卸载、三大金刚键、MDM 蓝牙放行及 12 项增强依赖 ZUI 私有 `csdk` 事务；不同 ROM 版本可能不接受或语义不同。单个开关失败会提示并回滚，不影响其它功能。普通 Android 上至少可用应用列表、基础蓝牙开关/扫描/配对、主题、动效、隐藏设置目录与更新中心。
+- **暂停语义**：开启暂停后，定时循环、轮询和设置观察者停止；手动拨动单个功能开关仍会立即生效，这是为了让逐项调整随时可用而保留的行为。
+- **蓝牙范围**：只做经典蓝牙发现与系统配对，不做 BLE、音频编码/路由、设备改名或蓝牙白名单；配对确认和连接由系统完成。
+- **隐藏设置**：只读取本机系统设置导出且启用的 Activity 并尝试 `startActivity`，不修改系统设置、不绕过权限；未收录但带中文标题的页面会进入「其他系统页面」，无可用中文标题的页面不显示英文类名。
+- **更新来源与校验**：APK 只从 `latest.json` 里列出的 URL 与代理下载，大小和 SHA-256 均通过才交给安装器。`gh-proxy.com`、`ghfast.top` 等公共代理与本项目无关，可能随时不可用；请以本仓库或 Release 的 `latest.json` 与 SHA-256 为准，不要信任未知镜像下发的清单。
+- **隐私**：更新检查会访问 GitHub 及其代理、jsDelivr；诊断日志、崩溃记录、偏好设置只保存在本机，不上传。应用没有统计或广告 SDK。
+- **发布仓库**：本仓库只发布成品、更新清单与文档，不包含源代码、签名私钥或本地研究资料。
 
 ## 仓库结构
 
 | 路径 | 说明 |
 |---|---|
-| [`bakaku-3.3.apk`](./bakaku-3.3.apk) | 最新安装包（与 Release 资产一致） |
-| [`latest.json`](./latest.json) | 更新清单：versionCode、下载地址、镜像、SHA-256、大小 |
-| [`SHA256SUMS.txt`](./SHA256SUMS.txt) | 校验和 |
-| [`docs/更新说明.md`](docs/更新说明.md) | 3.1 / 3.2 / 3.3 完整改动、验证与已知边界 |
-| [`docs/更新分发与免费代理方案.md`](docs/更新分发与免费代理方案.md) | 为什么选 GitHub Releases + 清单 + 公共代理兜底；免费平台额度与长期方案对比 |
+| [`bakaku-4.0.0.apk`](./bakaku-4.0.0.apk) | 最新安装包（与 Release 资产字节一致） |
+| [`latest.json`](./latest.json) | 更新清单：版本、下载地址、镜像、SHA-256、大小、更新日志 |
+| [`SHA256SUMS.txt`](./SHA256SUMS.txt) | APK 与清单校验和 |
+| [`docs/更新说明.md`](docs/更新说明.md) | 4.0 完整改动、升级提示、验证与边界 |
+| [`docs/更新分发与免费代理方案.md`](docs/更新分发与免费代理方案.md) | 更新链路、清单源、代理测速与回退设计 |
 
 ## 更新清单怎么用
 
 ```json
 {
-  "versionCode": 14,
-  "versionName": "3.3-bakaku",
-  "url": "https://github.com/sweet328135/bakaku/releases/download/v3.3/bakaku-3.3.apk",
-  "mirrors": ["https://gh-proxy.com/...", "https://ghfast.top/..."],
-  "sha256": "ac7eea9dd3ae199f67a4f1720e23cf30bbc5317e5e878e58a0c0b312449b121d",
-  "size": 1209843
+  "versionCode": 15,
+  "versionName": "4.0.0",
+  "url": "https://github.com/sweet328135/bakaku/releases/download/v4.0/bakaku-4.0.0.apk",
+  "mirrors": [
+    "https://gh-proxy.com/https://github.com/sweet328135/bakaku/releases/download/v4.0/bakaku-4.0.0.apk",
+    "https://ghfast.top/https://github.com/sweet328135/bakaku/releases/download/v4.0/bakaku-4.0.0.apk"
+  ],
+  "sha256": "222b1fc6a1dca668c318547ea3817074124fd36506331c55f198a2e4f4116a0b",
+  "size": 11247781,
+  "releasePage": "https://github.com/sweet328135/bakaku/releases/tag/v4.0",
+  "publishedAt": "2026-12-16T03:15:00Z",
+  "changelog": "…"
 }
 ```
 
-清单主入口：`https://raw.githubusercontent.com/sweet328135/bakaku/main/latest.json`；备用：`https://gh-proxy.com/https://raw.githubusercontent.com/sweet328135/bakaku/main/latest.json`。客户端应比较 `versionCode`、校验 `size` 与 `sha256` 后再安装；同签名才能覆盖升级。
-
-发布时匿名探测结果（2026-12-16，本机网络）：Raw 主清单、Release APK 直链、gh-proxy 清单与 APK 均正常（gh-proxy APK 返回 200、1,209,843 字节，与 SHA-256 一致）；`ghfast.top` 超时，保留为候选镜像但可能不可用；`cdn.jsdelivr.net` 连接被重置，已从推荐入口移除。公共代理可用性会变化，失败时请回退到 GitHub Raw / Release 直链。
+清单主入口：`https://raw.githubusercontent.com/sweet328135/bakaku/main/latest.json`；备用入口：`https://gh-proxy.com/https://raw.githubusercontent.com/sweet328135/bakaku/main/latest.json`、`https://cdn.jsdelivr.net/gh/sweet328135/bakaku@main/latest.json`、`https://github.com/sweet328135/bakaku/releases/latest/download/latest.json`。客户端只接受比当前 `versionCode` 更高的清单，并在下载后校验 `size` 与 `sha256`；新版本必须使用相同证书签名才能覆盖安装。

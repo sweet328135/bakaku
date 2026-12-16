@@ -1,14 +1,14 @@
 {
-  "versionCode": 14,
-  "versionName": "3.3-bakaku",
-  "url": "https://github.com/sweet328135/bakaku/releases/download/v3.3/bakaku-3.3.apk",
+  "versionCode": 15,
+  "versionName": "4.0.0",
+  "url": "https://github.com/sweet328135/bakaku/releases/download/v4.0/bakaku-4.0.0.apk",
   "mirrors": [
-    "https://gh-proxy.com/https://github.com/sweet328135/bakaku/releases/download/v3.3/bakaku-3.3.apk",
-    "https://ghfast.top/https://github.com/sweet328135/bakaku/releases/download/v3.3/bakaku-3.3.apk"
+    "https://gh-proxy.com/https://github.com/sweet328135/bakaku/releases/download/v4.0/bakaku-4.0.0.apk",
+    "https://ghfast.top/https://github.com/sweet328135/bakaku/releases/download/v4.0/bakaku-4.0.0.apk"
   ],
-  "sha256": "ac7eea9dd3ae199f67a4f1720e23cf30bbc5317e5e878e58a0c0b312449b121d",
-  "size": 1209843,
-  "releasePage": "https://github.com/sweet328135/bakaku/releases/tag/v3.3",
-  "publishedAt": "2026-12-16T01:56:28Z",
-  "changelog": "隐藏设置页入口开关；内置 116 个隐藏设置页面中文目录、分类与搜索；保留 3.2 全部独立开关与反制间隔"
+  "sha256": "222b1fc6a1dca668c318547ea3817074124fd36506331c55f198a2e4f4116a0b",
+  "size": 11247781,
+  "releasePage": "https://github.com/sweet328135/bakaku/releases/tag/v4.0",
+  "publishedAt": "2026-12-16T03:15:00Z",
+  "changelog": "全新 Mochi Compose 界面与深浅主题；新增应用内自动更新、更新源与下载代理测速优选、断点续传、回退和 SHA-256 校验；功能页改为左功能右滑块的独立开关，支持反制暂停/继续与 0.5 秒到 24 小时间隔；保留三大金刚键、蓝牙控制、应用管理与增强能力，加入隐藏设置中文目录、诊断日志和更多动效；移除来源性说明。"
 }

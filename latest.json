@@ -1,0 +1,14 @@
+{
+  "versionCode": 14,
+  "versionName": "3.3-bakaku",
+  "url": "https://github.com/sweet328135/bakaku/releases/download/v3.3/bakaku-3.3.apk",
+  "mirrors": [
+    "https://gh-proxy.com/https://github.com/sweet328135/bakaku/releases/download/v3.3/bakaku-3.3.apk",
+    "https://ghfast.top/https://github.com/sweet328135/bakaku/releases/download/v3.3/bakaku-3.3.apk"
+  ],
+  "sha256": "ac7eea9dd3ae199f67a4f1720e23cf30bbc5317e5e878e58a0c0b312449b121d",
+  "size": 1209843,
+  "releasePage": "https://github.com/sweet328135/bakaku/releases/tag/v3.3",
+  "publishedAt": "2026-12-16T01:56:28Z",
+  "changelog": "隐藏设置页入口开关；内置 116 个隐藏设置页面中文目录、分类与搜索；保留 3.2 全部独立开关与反制间隔"
+}
